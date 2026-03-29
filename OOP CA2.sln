@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.1.32328.378
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DBS CreditUnion", "OOP CA2\DBS CreditUnion.csproj", "{C0586613-B13D-4085-B39B-2776B30370DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DBS CreditUnion BIZ", "DBS CreditUnion BIZ\DBS CreditUnion BIZ.csproj", "{79197066-5EB5-404D-A7A4-EF6B1F953291}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DBS CreditUnion DAL", "DBS CreditUnion DAL\DBS CreditUnion DAL.csproj", "{5FB2129A-9C47-446A-B3F4-E22162B2C2D2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C0586613-B13D-4085-B39B-2776B30370DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C0586613-B13D-4085-B39B-2776B30370DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C0586613-B13D-4085-B39B-2776B30370DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C0586613-B13D-4085-B39B-2776B30370DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{79197066-5EB5-404D-A7A4-EF6B1F953291}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{79197066-5EB5-404D-A7A4-EF6B1F953291}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{79197066-5EB5-404D-A7A4-EF6B1F953291}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{79197066-5EB5-404D-A7A4-EF6B1F953291}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5FB2129A-9C47-446A-B3F4-E22162B2C2D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5FB2129A-9C47-446A-B3F4-E22162B2C2D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5FB2129A-9C47-446A-B3F4-E22162B2C2D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5FB2129A-9C47-446A-B3F4-E22162B2C2D2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F687711D-8C7E-4A30-851A-43B91F18A2E3}
+	EndGlobalSection
+EndGlobal

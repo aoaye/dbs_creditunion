@@ -1,0 +1,104 @@
+﻿<Window x:Class="OOP_CA2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:OOP_CA2"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="133*"/>
+            <ColumnDefinition Width="661*"/>
+        </Grid.ColumnDefinitions>
+        <Menu Name="mnuMain" HorizontalAlignment="Center" Height="52" VerticalAlignment="Top" Width="780" Margin="3,0,10.333,0" Grid.ColumnSpan="2">
+            <MenuItem Header="File" FontSize="24">
+                <MenuItem Header="Logout" Click="mnuMainFileLogout_Click" Visibility="Visible"/>
+                <MenuItem Header="Exit" Click="mnuMainFileExit_Click"/>
+            </MenuItem>
+            <MenuItem Header="Account" FontSize="24">
+                <MenuItem Header="New Account" Visibility="Visible" Click="mnuMainAccNewAccount_Click"/>
+                <MenuItem Header="Edit Account" Click="mnuMainAccEditAccount_Click"/>
+                <MenuItem Header="Deposit Funds" Click="mnuMainAccDepositFunds_Click" Visibility="Visible"/>
+                <MenuItem Header="Withdraw Funds" Click="mnuMainAccWithdrawFunds_Click"/>
+                <MenuItem Header="Transfer Funds" Visibility="Visible"/>
+                <MenuItem Header="View Transactions"/>
+            </MenuItem>
+        </Menu>
+        <DataGrid x:Name="grdAccountList" SelectionChanged="EditAccount_Click" AutoGenerateColumns="False" Grid.ColumnSpan="2" Margin="3,57,574.333,-0.333" CanUserAddRows="false">
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Header="Account Number" Width="80" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Label x:Name="lblAccountNumber" Content="{Binding AccountNumber}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="FirstName" Width="80" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Label x:Name="lblFirstName" Content="{Binding FirstName}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="Surname" Width="80" IsReadOnly="True">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Label x:Name="lblSurname" Content="{Binding Surname}" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Label x:Name="lblMessage" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="120,70,0,0" Grid.Column="1"/>
+        <GroupBox x:Name="grpAccountForm" HorizontalAlignment="Left" Height="319" Margin="120,70,0,0" VerticalAlignment="Top" Width="600" Grid.Column="1">
+            <ScrollViewer>
+                <Grid>
+                    <GroupBox x:Name="grdFundOptions" HorizontalAlignment="Left" VerticalAlignment="Top"  Grid.Row="0" Grid.Column="0" Header="Options" Margin="330,10,0,0">
+                        <Grid>
+                            <Button x:Name="btnLodgeFund" Content="Lodge Fund"  Click="LodgeFund_Click" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="10,10,0,0" Grid.Row="1" />
+                            <Button x:Name="btnWithdrawFund" Content="Withdraw Fund"  Click="WithdrawFund_Click" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="10,40,0,0" Grid.Row="1" />
+                            <Button x:Name="btnTransferFund" Content="Transfer Fund"  Click="TransferFund_Click" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="10,70,0,0" Grid.Row="1" />
+                            <Button x:Name="btnAuditHistory" Content="Audit History"  Click="btnAuditHistory_Click" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="10,100,0,0" Grid.Row="1" />
+                        </Grid>
+                    </GroupBox>
+
+
+                    <Label x:Name="lblFirstName" Content="First Name:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,10,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtFirstName" TextWrapping="NoWrap" AcceptsReturn="False" MaxLength="50" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,10,0,0" Grid.Row="1"/>
+                    <Label x:Name="lblSurname" Content="Surname:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,40,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtSurname" TextWrapping="NoWrap" AcceptsReturn="False" MaxLength="50" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,40,0,0" Grid.Row="1"/>
+                    <Label x:Name="lblEmail" Content="Email:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,70,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtEmail" TextWrapping="NoWrap" AcceptsReturn="False" MaxLength="50" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,70,0,0" Grid.Row="1"/>
+                    <Label x:Name="lblPhone" Content="Phone:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,100,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtPhone" PreviewTextInput="NumberValidationTextBox" TextWrapping="NoWrap" AcceptsReturn="False" MaxLength="50" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,100,0,0" Grid.Row="1"/>
+                    <Label x:Name="lblAddressLine1" Content="Address Line 1:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,130,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtAddressLine1" TextWrapping="NoWrap" AcceptsReturn="False" MaxLength="100" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,130,0,0" Grid.Row="1"/>
+                    <Label x:Name="lblAddressLine2" Content="Address Line 2:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,160,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtAddressLine2" TextWrapping="NoWrap" AcceptsReturn="False" MaxLength="100" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,160,0,0" Grid.Row="1"/>
+                    <Label x:Name="lblCity" Content="City:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,190,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtCity" TextWrapping="NoWrap" AcceptsReturn="False" MaxLength="50" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,190,0,0" Grid.Row="1"/>
+                    <Label x:Name="lblCounty" Content="County:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,220,0,0" Grid.Row="1"/>
+                    <ComboBox Name="cbxCounty" DisplayMemberPath="Name" SelectedValuePath="Id" SelectedItem="0" Width="200" Height="23" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="120,220,0,0" Grid.Row="1">
+                    </ComboBox>
+                    <Label x:Name="lblAccountType" Content="Account Type:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,250,0,0" Grid.Row="1"/>
+                    <RadioButton x:Name="rbtAccTypeCurrent" Checked="rbtAccTypeCurrent_Checked" GroupName="rgpAccType" Margin="120,250,0,0" Content="Current" HorizontalAlignment="Left" VerticalAlignment="Top" Width="60" Height="15" Grid.Row="1" />
+                    <RadioButton x:Name="rbtAccTypeSavings" Checked="rbtAccTypeSavings_Checked" GroupName="rgpAccType" Margin="190,250,0,0" Content="Savings" HorizontalAlignment="Left" VerticalAlignment="Top" Width="60" Height="15" Grid.Row="1" />
+                    <Label x:Name="lblAccountNumber" Content="Account Number:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,280,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtAccountNumber" MaxLength="8" TextWrapping="NoWrap" AcceptsReturn="False" PreviewTextInput="NumberValidationTextBox" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,280,0,0" Grid.Row="1"/>
+                    <Label x:Name="lblSortCode" Content="Sort Code:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,310,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtSortCode" TextWrapping="NoWrap" AcceptsReturn="False" IsEnabled="False" IsReadOnly="True" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,310,0,0" Grid.Row="1"/>
+                    <Label x:Name="lblInitialBalance" Content="Initial Balance:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,340,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtInitialBalance" TextWrapping="NoWrap" AcceptsReturn="False" PreviewTextInput="NumberValidationTextBox" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,340,0,0" Grid.Row="1"/>
+                    <Label x:Name="lblOverdraftLimit" Content="Overdraft Limit:" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="10,370,0,0" Grid.Row="1"/>
+                    <TextBox x:Name="txtOverdraftLimit" TextWrapping="NoWrap" AcceptsReturn="False" PreviewTextInput="NumberValidationTextBox" HorizontalAlignment="Left" Height="23" VerticalAlignment="Top" Width="200" Margin="120,370,0,0" Grid.Row="1"/>
+                    <Button x:Name="btnAddNewAccount" Content="Add New Account"  Click="AddNewAccount_Click" Height="25" HorizontalAlignment="Left" VerticalAlignment="Top" Width="120" Margin="120,400,0,0" Grid.Row="1" />
+                </Grid>
+            </ScrollViewer>
+
+           
+        </GroupBox>
+        
+
+    </Grid>
+</Window>
